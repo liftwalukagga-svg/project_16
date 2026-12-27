@@ -1,0 +1,18 @@
+name,email,phone,city,status
+  John Doe , JoHN@AOl.COM , 0700123456 , Kampala , ACTIVE
+Jane Smith,JAnE@gMAil.COm,0711222333,Entebbe,inactive
+Peter Brown,PEtEr@yAhOo.coM,0788999000,Jinja,active
+Mary Johnson,MARy@OUtlooK.cOm,0755111222,Kampala,ACTIVE
+David Wilson,DAVId@iClOUD.coM,0777888999,Entebbe,inactive
+Sarah Williams,SaRah@HoTMail.COm,0700555666,Jinja,active
+Michael Taylor,MICHAeL@aol.Com,0788111222,Kampala,inactive
+Grace Anderson,GraCe@gMAiL.cOM,0755333444,Gulu,active
+Robert Thomas,roBErt@OUTLoOK.cOm,0777444555,Mbarara,inactive
+Emily Jackson,eMIly@yaHOO.cOM,0700999888,Kampala,active
+John D.,JOHN@IClOUd.COm,0700123456,Kampala,active
+  PETER BROWN,PetER@hotmaIL.coM,0788999000,JINJA,ACTIVE
+,INVaLiD-eMAiL@GMAIl.cOm,0711222333,,pending
+Invalid Email,INvAlid-emAIl@OUtLOoK.COM,0711222333,Kampala,active
+Missing Phone,MIsSING@aoL.Com,,Entebbe,active
+Missing City,MissINgCITy@yAHoo.coM,0700111222,,inactive
+Whitespace Name   ,wHItESPacE@IcloUD.cOM,0700222333,Kampala,active

@@ -1,0 +1,14 @@
+name,email,phone,city,status
+John Doe,john@aol.com,0700123456,Kampala,active
+Jane Smith,jane@gmail.com,0711222333,Entebbe,inactive
+Peter Brown,peter@yahoo.com,0788999000,Jinja,active
+Mary Johnson,mary@outlook.com,0755111222,Kampala,active
+David Wilson,david@icloud.com,0777888999,Entebbe,inactive
+Sarah Williams,sarah@hotmail.com,0700555666,Jinja,active
+Michael Taylor,michael@aol.com,0788111222,Kampala,inactive
+Grace Anderson,grace@gmail.com,0755333444,Gulu,active
+Robert Thomas,robert@outlook.com,0777444555,Mbarara,inactive
+Emily Jackson,emily@yahoo.com,0700999888,Kampala,active
+John D.,john@icloud.com,0700123456,Kampala,active
+Peter Brown,peter@hotmail.com,0788999000,Jinja,active
+Whitespace Name,whitespace@icloud.com,0700222333,Kampala,active

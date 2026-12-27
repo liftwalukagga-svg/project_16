@@ -1,0 +1,77 @@
+[
+    {
+        "name": "tea",
+        "category": "food",
+        "value": 83.0
+    },
+    {
+        "name": "bus",
+        "category": "transport",
+        "value": 76.0
+    },
+    {
+        "name": "uber",
+        "category": "transport",
+        "value": 86.0
+    },
+    {
+        "name": "train",
+        "category": "transport",
+        "value": 54.0
+    },
+    {
+        "name": "fees",
+        "category": "bills",
+        "value": 63.0
+    },
+    {
+        "name": "school fees",
+        "category": "bills",
+        "value": 51.0
+    },
+    {
+        "name": "rent fees",
+        "category": "bills",
+        "value": 49.0
+    },
+    {
+        "name": "clothes",
+        "category": "shopping",
+        "value": 91.0
+    },
+    {
+        "name": "shoes",
+        "category": "shopping",
+        "value": 83.0
+    },
+    {
+        "name": "books",
+        "category": "other",
+        "value": 88.0
+    },
+    {
+        "name": "tent",
+        "category": "other",
+        "value": 99.0
+    },
+    {
+        "name": "television",
+        "category": "entertainment",
+        "value": 44.0
+    },
+    {
+        "name": "mangoes",
+        "category": "food",
+        "value": 77.0
+    },
+    {
+        "name": "cake",
+        "category": "food",
+        "value": 66.0
+    },
+    {
+        "name": "bananas",
+        "category": "food",
+        "value": 48.0
+    }
+]

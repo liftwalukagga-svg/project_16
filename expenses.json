@@ -1,0 +1,92 @@
+[
+  {
+    "description": "Internet Bill",
+    "category": "Bills",
+    "amount": 45.50,
+    "date": "2026-09-01"
+  },
+  {
+    "description": "Groceries",
+    "category": "Food",
+    "amount": 80.00,
+    "date": "2026-09-18"
+  },
+  {
+    "description": "Bus Pass",
+    "category": "Transport",
+    "amount": 25.00,
+    "date": "2026-09-04"
+  },
+  {
+    "description": "Movie Night",
+    "category": "Entertainment",
+    "amount": 18.50,
+    "date": "2026-09-27"
+  },
+  {
+    "description": "New Shoes",
+    "category": "Shopping",
+    "amount": 65.00,
+    "date": "2026-09-11"
+  },
+  {
+    "description": "Coffee & Pastry",
+    "category": "Food",
+    "amount": 7.25,
+    "date": "2026-09-03"
+  },
+  {
+    "description": "Electricity Bill",
+    "category": "Bills",
+    "amount": 62.10,
+    "date": "2026-09-15"
+  },
+  {
+    "description": "Ride Share",
+    "category": "Transport",
+    "amount": 14.30,
+    "date": "2026-09-22"
+  },
+  {
+    "description": "Concert Ticket",
+    "category": "Entertainment",
+    "amount": 45.00,
+    "date": "2026-09-09"
+  },
+  {
+    "description": "Haircut",
+    "category": "Other",
+    "amount": 30.00,
+    "date": "2026-09-29"
+  },
+  {
+    "description": "Taco Tuesday",
+    "category": "Food",
+    "amount": 15.80,
+    "date": "2026-09-08"
+  },
+  {
+    "description": "Gas Station",
+    "category": "Transport",
+    "amount": 40.00,
+    "date": "2026-09-14"
+  },
+  {
+    "description": "Video Game",
+    "category": "Entertainment",
+    "amount": 59.99,
+    "date": "2026-09-25"
+  },
+  {
+    "description": "Water Bill",
+    "category": "Bills",
+    "amount": 28.40,
+    "date": "2026-09-06"
+  },
+  {
+    "description": "Winter Jacket",
+    "category": "Shopping",
+    "amount": 110.00,
+    "date": "2026-09-20"
+  }
+]

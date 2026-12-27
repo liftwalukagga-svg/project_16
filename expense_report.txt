@@ -1,0 +1,26 @@
+========== CUSTOMER REPORT ==========
+
+DATA QUALITY SUMMARY
+
+Total customers: 13
+Valid customers: 13
+Invalid customers: 0
+
+CUSTOMER STATUS
+
+Active customers: 9
+Inactive customers: 4
+
+CUSTOMERS BY CITY
+
+Kampala: 6
+Entebbe: 2
+Jinja: 3
+Gulu: 1
+Mbarara: 1
+
+
+DUPLICATE SUMMARY
+
+Duplicate customers: 0
+    

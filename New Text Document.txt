@@ -1,0 +1,358 @@
+# Before the project: you are improving
+
+Here are the facts, none of them guesses.
+
+- **You have passed at least 11 projects** at 86-97%, including Project 14 and Project 15, each at exactly 85.0%.
+- **Project 15 rose from 82.5 to 110.5 in five rounds** on a topic that was brand new to you. Project 14 took 10 rounds and Project 13 was stopped at 10, so Project 15 passed in 6.
+- **Every fix stayed fixed.** You never repeated a mistake I pointed out.
+- **You learned `sqlite3`, parameterised SQL, transactions and `pytest` fixtures** in about a week, while exhausted and frustrated.
+- **My estimate of your readiness went from about 35-40% to about 45%** in two weeks. Databases went from 0 to done.
+- **Your code now survives bad files, a file that is not a database, and huge numbers.** Earlier versions did not.
+
+You are not wasting time. You are building something that compounds.
+
+You said you have gambled your life on this, and I take that seriously. I agree that skill is the right thing to build, and your odds after a few good jobs are much better than before them. But I can't control when the first job arrives. Please protect yourself while you build: sleep, food, and if you can, keep or find any small income so a slow month doesn't become a crisis. That is not doubting you. It is what lets you keep going.
+
+## Do I remember how the projects are set up?
+
+Partly, and I'll be honest about which part. I have the full Project 15 spec in this chat, and the rules you gave for specs. They are: title, difficulty and time, scenario, how it runs, rules, **examples with input and output (including invalid, empty and edge cases)**, error behaviour, tests, constraints, **ALL topic tags**, **the new topics you research yourself**, and **no code or hints for an active project**. I don't have the text of the Project 1-14 specs, only your records. I'll follow the Project 15 format with the delivery-mode changes.
+
+## What is left to build a good tool stack by January
+
+| Tool or skill | Status | When |
+|---|---|---|
+| Core Python, files, CSV, JSON, regex, `Decimal` | solid | done |
+| `pytest`, `argparse`, virtual environments | solid | done |
+| `sqlite3` | done | done |
+| `requests` and APIs | not started | **Project 16, now** |
+| Web scraping (BeautifulSoup) | not started | Project 17 |
+| `pandas` basics | not started | Project 18 |
+| Excel finished cleanly (`openpyxl`) plus a vague "client job" | partly | Project 19 |
+| Git and GitHub | not started | this week, alongside |
+| Delivery (README, `requirements.txt`, client message) | starting | every project from now |
+| Profile, applications, first practice jobs | 0% | weeks 6-7 |
+
+After January, the next tools clients ask for are sites that need a browser (Selenium or Playwright), sending email, PDFs, and a small web app with Flask. By January this stack covers small, well-defined jobs: cleaning data, Excel and CSV reports, pulling data from an API, and simple scrapers.
+
+# Project 16: Price List Converter (USD to UGX)
+
+**Difficulty:** ★★★☆☆
+**Estimated time:** about 6 hours over 2-3 sessions. Stop each session at 3 hours. If the total passes 10 hours, stop and tell me, because that means my spec was too big.
+**One new idea:** talking to a web service with `requests`.
+**Fundamental you will drill:** functions **return** results, and only `main` prints.
+**Delivery habit:** a README, a `requirements.txt` and a short client message.
+
+## Scenario
+
+A shop in Kampala buys goods priced in US dollars. The owner keeps a price list in a text file and wants the prices in UGX using today's exchange rate. You build a tool that reads the price list, asks a rates service for the rate, and prints the UGX prices and a total.
+
+## Step 0: set up your self-check before you code
+
+1. Make a folder `checks`. For each example below, save the **expected output** in its own file (`expected1.txt`, and so on). Copy and paste it from this spec.
+2. Later, run your program with `> got1.txt` at the end to save its output, then compare the two files with your editor's compare feature or `diff` (Linux and Mac) or `fc` (Windows).
+3. Copy every message and layout line from this spec into your code. Never retype them.
+
+## Practise with a local server (no internet needed)
+
+You will call a small server on your own computer.
+
+1. Make a folder `site` and put the JSON files from the table below in it.
+2. In one terminal: `cd site`, then `python -m http.server 8765 --bind 127.0.0.1`. Leave it running.
+3. In another terminal, run your program with `--url http://127.0.0.1:8765/rates.json`.
+
+| File in `site` | Content |
+|---|---|
+| `rates.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": 3650.5, "KES": 129.2, "EUR": 0.92}}` |
+| `whole_rate.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": 3650}}` |
+| `zeros_rate.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": 3650.50}}` |
+| `zero.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": 0}}` |
+| `text_rate.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": "abc"}}` |
+| `bool_rate.json` | `{"result": "success", "base_code": "USD", "rates": {"UGX": true}}` |
+| `failed.json` | `{"result": "error", "error-type": "unsupported-code"}` |
+| `no_rates.json` | `{"result": "success", "base_code": "USD"}` |
+| `list.json` | `[1, 2, 3]` |
+| `broken.json` | `{"result": "success", "rates": {` |
+
+## A short lesson (not the solution)
+
+A web service answers a request with a **status code** (200 means OK) and often a body in **JSON**. Here is a tiny example about pets, with a file `pets.json` in the `site` folder:
+
+```python
+import requests
+
+response = requests.get("http://127.0.0.1:8765/pets.json", timeout=5)
+print(response.status_code)           # 200 means OK
+data = response.json()                # turns the JSON text into Python data
+print(data["pets"][0]["name"])
+```
+
+- **`timeout`** stops your program from waiting forever. Always set it.
+- A service can be down, slow, or answer with something you did not expect. Real clients' tools meet all of these.
+- What `.json()` does with numbers matters for money. Research it.
+
+## How the program is run
+
+```text
+python convert.py PRICES_FILE [--url URL] [--currency CODE]
+```
+
+| Argument | Required? | Meaning |
+|---|---|---|
+| `PRICES_FILE` | Yes | A text file of prices in USD |
+| `--url URL` | No | The rates service. Default: `https://open.er-api.com/v6/latest/USD` |
+| `--currency CODE` | No | Currency to convert to. Default: `UGX`. Any letter case is accepted and it is shown in capitals |
+
+## Prices file rules
+
+- One item per line, written as `name|price`. Spaces around each field are trimmed.
+- Blank lines are ignored, but **line numbers count every line**, including blank ones.
+
+| Check, in this order | Reason if it fails |
+|---|---|
+| The line has exactly 2 fields | `Wrong number of fields` |
+| The name is not empty after trimming | `Missing name` |
+| The price is digits with an optional decimal point, at most 2 decimals, above 0, and up to 1,000,000.00 | `Invalid price` |
+
+A bad line prints its error and the program carries on with the next line.
+
+## The rates service
+
+The service answers with JSON like `rates.json` above. Check the answer in this order and stop at the first problem. All of these end the program with exit status 1:
+
+| # | Problem | Message |
+|---|---|---|
+| 1 | The service cannot be reached, or does not answer within **10 seconds** | `Error: could not reach the rates service.` |
+| 2 | The HTTP status is 400 or higher | `Error: rates service returned status 404.` (the real status number) |
+| 3 | The body is not valid JSON, is not a JSON object, has `result` other than `"success"`, or has no `rates` object | `Error: unexpected response from the rates service.` |
+| 4 | The currency is not in `rates` | `Error: currency 'XYZ' is not available.` (code in capitals) |
+| 5 | The rate is not a JSON number above 0 (for example `0`, `"abc"` or `true`) | `Error: unexpected response from the rates service.` |
+
+**Money rule:** the rate and every price must **never** pass through a float, including the numbers that arrive inside the JSON.
+
+## Output
+
+1. The first line: `Rate: 1 USD = <rate> <CODE>`. The rate is shown exactly as the service sent it, so `3650.50` stays `3650.50`.
+2. A blank line.
+3. One line per non-blank input line:
+   - Good line: `Line N: <name>: <price> USD = <converted> <CODE>`
+   - Bad line: `Line N: Error: <reason>`
+4. A blank line, but only if there were result lines.
+5. The last line: `Total: <usd total> USD = <converted total> <CODE>`, or `No prices converted.` if no line could be converted.
+
+Each converted amount is rounded to 2 decimals, **half up**. The total is the sum of the converted amounts shown above. Money always shows 2 decimals, except the rate (see above).
+
+## Example 1: normal use
+
+`prices.txt`:
+```text
+Pen|2.50
+Notebook|4
+Bag|12.99
+
+Sticker|0.01
+```
+
+```text
+python convert.py prices.txt --url http://127.0.0.1:8765/rates.json
+```
+```text
+Rate: 1 USD = 3650.5 UGX
+
+Line 1: Pen: 2.50 USD = 9126.25 UGX
+Line 2: Notebook: 4.00 USD = 14602.00 UGX
+Line 3: Bag: 12.99 USD = 47420.00 UGX
+Line 5: Sticker: 0.01 USD = 36.51 UGX
+
+Total: 19.50 USD = 71184.76 UGX
+```
+
+The sticker is 0.01 × 3650.5 = 36.505, which rounds **up** to 36.51.
+
+## Example 2: bad lines mixed with good ones
+
+```text
+Pen|2.50
+Mug|abc
+|5
+Cup
+Ink|0
+Pen|1.5|extra
+Tape|1000000.01
+Glue|1000000.00
+```
+```text
+Rate: 1 USD = 3650.5 UGX
+
+Line 1: Pen: 2.50 USD = 9126.25 UGX
+Line 2: Error: Invalid price
+Line 3: Error: Missing name
+Line 4: Error: Wrong number of fields
+Line 5: Error: Invalid price
+Line 6: Error: Wrong number of fields
+Line 7: Error: Invalid price
+Line 8: Glue: 1000000.00 USD = 3650500000.00 UGX
+
+Total: 1000002.50 USD = 3650509126.25 UGX
+```
+
+## Example 3: an empty prices file
+
+```text
+Rate: 1 USD = 3650.5 UGX
+
+No prices converted.
+```
+
+## Example 4: another currency
+
+`prices.txt` is `Pen|2.50` and `Notebook|4`:
+
+```text
+python convert.py prices.txt --url http://127.0.0.1:8765/rates.json --currency kes
+```
+```text
+Rate: 1 USD = 129.2 KES
+
+Line 1: Pen: 2.50 USD = 323.00 KES
+Line 2: Notebook: 4.00 USD = 516.80 KES
+
+Total: 6.50 USD = 839.80 KES
+```
+
+## Example 5: only bad lines
+
+```text
+Mug|abc
+Cup
+```
+```text
+Rate: 1 USD = 3650.5 UGX
+
+Line 1: Error: Invalid price
+Line 2: Error: Wrong number of fields
+
+No prices converted.
+```
+
+## Example 6: the service has a problem
+
+Use `Pen|2.50` and `Notebook|4` as the prices file. Each run prints **only** the message and exits with status 1.
+
+| `--url` (and `--currency`) | Output |
+|---|---|
+| `http://127.0.0.1:8999/rates.json` (nothing listening) | `Error: could not reach the rates service.` |
+| `.../missing.json` | `Error: rates service returned status 404.` |
+| `.../broken.json` | `Error: unexpected response from the rates service.` |
+| `.../failed.json` | `Error: unexpected response from the rates service.` |
+| `.../list.json` | `Error: unexpected response from the rates service.` |
+| `.../no_rates.json` | `Error: unexpected response from the rates service.` |
+| `.../zero.json` | `Error: unexpected response from the rates service.` |
+| `.../text_rate.json` | `Error: unexpected response from the rates service.` |
+| `.../bool_rate.json` | `Error: unexpected response from the rates service.` |
+| `.../rates.json --currency xyz` | `Error: currency 'XYZ' is not available.` |
+
+## Example 7: rates that are valid but look different
+
+| `--url` | First output line |
+|---|---|
+| `.../whole_rate.json` | `Rate: 1 USD = 3650 UGX` (Pen becomes `9125.00`) |
+| `.../zeros_rate.json` | `Rate: 1 USD = 3650.50 UGX` (Pen becomes `9126.25`) |
+
+## Edge cases for the prices file
+
+| Line | Result |
+|---|---|
+| `Pen\|0.01` | Valid |
+| `Pen\|1000000.00` | Valid |
+| `  Pen  \|  2.5  ` | Valid, shown as `Pen: 2.50 USD` |
+| `Pen\|1000000.01` | `Invalid price` |
+| `Pen\|0` | `Invalid price` |
+| `Pen\|1.505` | `Invalid price` |
+| `Pen\|-2` | `Invalid price` |
+| `Pen\|2,50` | `Invalid price` |
+| `Pen\|` | `Invalid price` |
+| `Pen` | `Wrong number of fields` |
+| `Pen\|2\|3` | `Wrong number of fields` |
+| `\|2` | `Missing name` |
+| ` \|abc` | `Missing name` (name is checked before price) |
+
+## Errors outside the lines
+
+The file is read **first**. If it cannot be read, the program stops before it contacts the service.
+
+| Situation | Behaviour |
+|---|---|
+| Prices file missing | `Error: file 'prices.txt' not found.` and exit status 1 |
+| Prices file unreadable (a folder, or not text) | `Error: could not read 'prices.txt'.` and exit status 1 |
+| Any service problem in the table above | The message and exit status 1 |
+
+Bad lines inside the file do not change the exit status, which stays 0. The program never prints a traceback.
+
+## Your tests (`test_convert.py`)
+
+At least **10 tests**, each checking one behaviour, named for what it checks. The tests must **not** use the internet or a running server. Research how to replace the real `requests` call with a fake. Cover at least:
+
+- a successful conversion, including the half-up case (`0.01` at `3650.5` gives `36.51`)
+- the total line
+- an HTTP error status (404)
+- a body that is not valid JSON
+- `result` that is not `"success"`
+- a currency that is not available
+- a bad rate (parametrize `0`, `"abc"`, `true`)
+- a service that cannot be reached, and a timeout
+- each of the three line reasons (parametrize)
+- a blank line in the **middle** of a file (check the line numbers)
+- no prices converted
+- the rate shown exactly as sent (`3650.50`)
+- display as text: a price of `4` shows as `4.00`
+
+## Constraints
+
+- Python standard library plus `requests` and `pytest` only.
+- Every request has a timeout, and the number is a named constant.
+- No floats for money, in your code or in the numbers that come from the JSON.
+- **No function except `main` may call `print()`.** Functions return text or values.
+- One error type raised in your helpers and caught in `main()`.
+- Type hints on every function, docstrings written **last**, then read each one against its function.
+- Use a virtual environment, and run the formatter before you submit.
+- Don't add features beyond this spec.
+
+## Delivery
+
+Include these with your code:
+
+- `requirements.txt` with the packages needed to run and to test.
+- `README.md` with how to install, how to run, one example, and the program's limits.
+- At the end of the README, a **three-line message to the client** saying what the tool does, how to run it, and one thing they should know.
+
+## Topic tags
+
+**Review:** Functions · Strings · Lists · Tuples · Dictionaries · Dataclasses/TypedDict · Exceptions · Custom exceptions · File I/O · Pathlib · Regex · Decimal money · Validation · Type hints · Comprehensions · Generators · Sorting · Standard library · `argparse` · Exit codes · `pytest` · `parametrize` · `tmp_path` · Report generation · Virtual environments · Problem solving · `sqlite3` · SQL basics · Parameterized queries · Transactions · Testing with a temporary database
+
+**New:** `requests` · HTTP basics (status codes, timeout) · JSON from the web · Reading JSON numbers as `Decimal` · Network error handling · Fake responses in tests (replacing a function in a test) · Running a local test server · `requirements.txt` · Writing a README · Returning values instead of printing
+
+## Research on your own
+
+- A 30-minute `requests` tutorial: `get`, `status_code`, `.json()` and `timeout`
+- How HTTP status codes are grouped (2xx, 4xx, 5xx) and what the common ones mean
+- Which exception classes `requests` raises, and which one covers every kind of network failure
+- How the `json` module turns numbers into Python values, and how to choose a different type for decimals
+- Why `True` and `False` are tricky when you check "is this a number"
+- How `pytest` can replace a function with a fake for one test (`monkeypatch`)
+- What a `requirements.txt` is, and how to install from one
+- What goes in a good README for a client
+
+## Habits to practise
+
+- Make the expected-output files first, then compare by tool, not by eye.
+- After **every** change, re-run **all** examples, not just the one you changed.
+- Copy messages from the spec; never retype them.
+- Ask: what is the strangest thing the service could send back?
+- Docstrings last, formatter last.
+- Stop each session at 3 hours.
+
+## Submission
+
+Send `convert.py`, `test_convert.py`, `README.md` and `requirements.txt`. I'll run your program against all the examples above, against the service table, and against the same kind of strange inputs, and I'll grade with the same 130-point rubric. The pass mark for this project is **75% (97.5 / 130)**, because it introduces a new library. I won't add hidden requirements. After a failed submission I'll give you the 5 most important fixes in priority order. A project closes after two submissions, or when it passes.
+
+Suggested pace: session 1, research the lesson and get Examples 1-4 working. Session 2, the service problems and the tests. Session 3, the README, the self-check and the formatter. If a concept blocks you, use your **Sensei** chat. 🙏

@@ -1,0 +1,26 @@
+
+========== INCIDENT REPORT ==========
+
+LOG SUMMARY
+
+Total logs: 11
+INFO: 3
+WARNING: 2
+ERROR: 6
+Different services: 4
+
+ERROR SUMMARY
+
+Total errors: 6
+Error percentage: 54.5%
+
+ERRORS BY SERVICE
+
+database: 3
+payment_gateway: 2
+auth_service: 1
+
+REPEATED ERRORS
+
+connection to primary db timed out: 3
+failed to process card transaction: 2
